@@ -52,7 +52,19 @@ class WorkflowTests(unittest.TestCase):
                 }],
             }
         elif url.endswith("/meps/123"):
-            item = {"label": "Fixture MEP", "nationality": "XX"}
+            group, party = "def/ep-entities/EU_POLITICAL_GROUP", "def/ep-entities/NATIONAL_POLITICAL_GROUP"
+            item = {
+                "label": "Fixture MEP",
+                "citizenship": "http://publications.europa.eu/resource/authority/country/DNK",
+                "hasMembership": [
+                    {"organization": "org/1", "membershipClassification": group,
+                     "memberDuring": {"startDate": "2019-07-02", "endDate": "2024-07-15"}},
+                    {"organization": "org/2", "membershipClassification": party,
+                     "memberDuring": {"startDate": "2024-07-16"}},
+                    {"organization": "org/3", "membershipClassification": group,
+                     "memberDuring": {"startDate": "2024-07-16"}},
+                ],
+            }
         elif url.endswith("/meetings"):
             item = {"activity_id": self.sitting_id, "label": "Fixture meeting"}
         elif url.endswith("/foreseen-activities"):
@@ -84,6 +96,13 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("Fixture MEP", (self.output / "participations_resolved.csv").read_text())
         self.assertIn("2026-0001", (self.output / "foreseen_cross_refs.csv").read_text())
         self.assertEqual(api.request_count, 5)
+
+    def test_mep_nationality_and_current_group_are_filled(self):
+        self.run_workflow()
+        mep = json.loads((self.output / "mep_cache.json").read_text())["123"]
+        self.assertEqual((mep["nationality"], mep["political_group"]), ("DNK", "3"))
+        with (self.output / "participations_resolved.csv").open(newline="", encoding="utf-8") as f:
+            self.assertEqual(next(csv.DictReader(f))["mep_nationality"], "DNK")
 
     def test_failed_meetings_or_agenda_are_not_reported_as_success(self):
         for suffix, check in [

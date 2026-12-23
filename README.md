@@ -113,7 +113,7 @@ Dates come from the meeting ID. Committee membership must appear as an exact com
 | `meetings.csv` | Meetings returned for the selected committees and horizon |
 | `foreseen_activities.csv` | Agenda items returned for those meetings |
 | `foreseen_cross_refs.csv` | Agenda items referencing tracked procedure IDs |
-| `mep_cache.json` | MEP lookup cache, reused across runs |
+| `mep_cache.json` | MEP lookup cache, reused across runs. Delete it to refresh MEP details |
 | `activity_type_inventory.json` | Counts of activity types found in procedures |
 | `test_report.json` / `test_report.csv` | Named checks with PASS/FAIL results and details |
 

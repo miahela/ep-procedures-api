@@ -247,15 +247,18 @@ def resolve_mep(person_id: str) -> dict:
             mep = items[0]
             # Full name: try label or composed from given/family name
             label = mep.get("label", "")
-            given = mep.get("given_name", "")
-            family = mep.get("family_name", "")
+            given = mep.get("givenName", "")
+            family = mep.get("familyName", "")
             full_name = label or f"{given} {family}".strip()
             result["full_name"] = full_name
-            result["nationality"] = mep.get("nationality", "")
-            # Political group from membership
-            for m in mep.get("has_membership", []) if isinstance(mep.get("has_membership"), list) else []:
-                if isinstance(m, dict) and "politicalGroup" in m:
-                    result["political_group"] = m["politicalGroup"].replace("org/", "")
+            # Citizenship is a URI ending in a country code, e.g. .../country/DNK
+            result["nationality"] = mep.get("citizenship", "").rsplit("/", 1)[-1]
+            # Current political group: the membership with no end date
+            for m in as_list(mep.get("hasMembership")):
+                if (isinstance(m, dict)
+                        and m.get("membershipClassification") == "def/ep-entities/EU_POLITICAL_GROUP"
+                        and "endDate" not in m.get("memberDuring", {})):
+                    result["political_group"] = m.get("organization", "").replace("org/", "")
                     break
 
     mep_cache[person_id] = result
