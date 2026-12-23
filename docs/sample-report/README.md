@@ -1,6 +1,6 @@
 # Sample live report
 
-Captured on 2026-10-29 from the user's successful local run against the
+Captured on 2026-10-29 from a successful local run against the
 [European Parliament Open Data API](https://data.europarl.europa.eu/api/v2).
 The copied exports are unchanged. The run.json file records the scope and
 summary from the terminal output. The ../sample-output.txt file preserves

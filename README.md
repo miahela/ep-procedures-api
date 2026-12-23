@@ -8,7 +8,7 @@ This is a command-line data exploration tool. Its checks describe what the selec
 
 ![Selected terminal output from a successful live run: one procedure, 15 resolved MEPs, and 11 passing checks](docs/screenshot.png)
 
-This image renders selected output from the user's live run on 2026-10-29. See the [terminal excerpt](docs/sample-output.txt) and [sample report with original exports](docs/sample-report/README.md).
+This image renders selected output from a live run on 2026-10-29. See the [terminal excerpt](docs/sample-output.txt) and [sample report with original exports](docs/sample-report/README.md).
 
 The run exited with code 0: 1 procedure, 19 participations, 3 events, 15 resolved MEPs, and 11 passing checks across 21 HTTP requests. Plenary rows were correctly excluded from the committee sweep, leaving zero matching meetings and no agenda-detail calls. This verifies the procedure workflow and meeting filters; agenda response handling was verified offline.
 
